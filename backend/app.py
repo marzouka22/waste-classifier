@@ -8,10 +8,10 @@ import os
 
 app = Flask(__name__)
 
-# ✅ CORS simple pour Render
+# ✅ CORS pour GCP
 CORS(app)
 
-# Charger le modèle
+# ✅ Charger le modèle .h5
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model", "model_tri_dechets.h5")
 model = load_model(MODEL_PATH)
 
@@ -60,4 +60,6 @@ def home():
     return jsonify({'message': '✅ API Tri Déchets fonctionne !'})
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # ✅ Port dynamique pour GCP VM
+    port = int(os.environ.get('PORT', 5000))
+    app.run(debug=False, host='0.0.0.0', port=port)
