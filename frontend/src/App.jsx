@@ -26,18 +26,17 @@ function App() {
 
     try {
       const res = await axios.post(
-        'https://real-sheep-bow.loca.lt/predict',
+        'https://waste-classifier-backend-520602310870.europe-west1.run.app/predict',
         formData,
         {
           headers: {
-            'Content-Type': 'multipart/form-data',
-            'ngrok-skip-browser-warning': 'true'   // ✅ header ngrok ajouté
+            'Content-Type': 'multipart/form-data'
           }
         }
       );
       setResult(res.data);
     } catch (err) {
-      setError('❌ Erreur : vérifie que le backend Flask est lancé sur le port 5000.');
+      setError('❌ Erreur : le backend est inaccessible.');
     } finally {
       setLoading(false);
     }
