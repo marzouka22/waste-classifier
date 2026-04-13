@@ -26,7 +26,7 @@ function App() {
 
     try {
       const res = await axios.post(
-        'https://waste-classifier-backend-520602310870.europe-west1.run.app/predict',
+        'http://34.62.144.234/predict',
         formData,
         {
           headers: {
